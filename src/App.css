@@ -159,32 +159,39 @@
   display: flex;
   flex-direction: row; 
   justify-content: center;
-  align-items: stretch; /* 💥 CRITICAL CHANGE: Stretches all flex items (image and details) to the same height 💥 */
-  max-width: 950px; 
+  align-items: stretch; 
+  
+  /* CRITICAL ADDITION: Prevents the card content from growing beyond the max-width. */
+  /* Also, ensure flex children don't push the parent wider than its defined max. */
+  overflow: hidden; 
+
+  max-width: 950px;
   min-height: 450px;
   margin: 0 auto;
   background-color: var(--color-background-dark);
   border: 1px solid var(--color-primary);
   box-shadow: 0 0 20px rgba(161, 64, 247, 0.3);
-  padding: 30px;
+  padding: 30px; /* Internal padding remains 30px */
   text-align: left;
   transition: opacity 0.4s ease-in-out;
-}
+}   
 
 .product-image-container {
-  /* 💥 NEW: Occupy a fixed width and use a square ratio 💥 */
+  /* 💥 Final, robust desktop sizing for a square container 💥 */
   position: relative;
-  flex: 0 0 450px; /* Give it a slightly larger fixed width to fill the height */
+  
+  /* Fix: Set a fixed square size based on the card's required min-height (450px) */
+  /* This prevents the image area from growing unpredictably */
+  width: 450px; 
+  height: 450px; 
+  
+  /* Remove flex: 0 0 450px; and the padding-top hack for desktop */
+  flex-shrink: 0; /* Prevents the image area from shrinking */
+  
   margin-right: 40px;
-
-  /* 💥 ASPECT RATIO HACK: Forces the height to match the width (creating a square) 💥 */
-  /* Note: We remove the old height: 100% since we want a fixed square size */
-  height: 0; 
-  padding-top: 450px; /* Makes the height equal to the flex-basis (450px) */
-
-  /* Set the background for the "extra areas" (the dark grey/black border) */
-  background-color: #0d0016; /* Darker than background-dark */
-  border: 5px solid var(--color-primary); /* Frame the square container */
+  
+  background-color: #0d0016;
+  border: 5px solid var(--color-primary);
 }
 
 .product-image {
@@ -213,18 +220,18 @@
 
 /* --- Product Details (Text side) --- */
 .product-details {
-  flex: 1;
+  /* 💥 CRITICAL: Set flex-grow to 1 to take remaining space 💥 */
+  flex: 1; 
+  
   padding-top: 10px;
-  /* 💥 NEW: Use column Flexbox for vertical layout 💥 */
   display: flex;
   flex-direction: column;
-
-  /* 💥 This pushes the descriptive content up and reserves space for the button 💥 */
   justify-content: space-between; 
-
-  /* We can simplify the padding, as Flexbox is managing the space */
-  padding-bottom: 0; 
+  
   position: relative; 
+  
+  /* NEW: Ensure text does not cause overflow */
+  min-width: 0;
 }
 
 /* --- CTA Button Styling (Book Now) - NEW LOOK --- */
@@ -299,16 +306,11 @@
   }
 
   .product-image-container {
-    flex: auto;
+    width: 100%;
+    height: 0;
+    padding-top: 100%; /* Square based on mobile width */
     margin-right: 0;
     margin-bottom: 20px;
-    /* Redefine size for mobile: smaller, but still square */
-    width: 100%; 
-    height: 0;
-    padding-top: 100%; /* Ensure it takes 100% of the screen width, making it a square */
-
-    /* Reset positioning for mobile to top */
-    position: relative;
   }
 
   .nav-zone {
