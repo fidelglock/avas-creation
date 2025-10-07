@@ -1,0 +1,743 @@
+/* --- Header Styles --- */
+.page-header {
+  background-color: var(--color-background-dark);
+  border-bottom: 2px solid var(--color-primary); /* Purple underglow */
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky; /* Keeps the header visible on scroll */
+  top: 0;
+  z-index: 10;
+}
+
+/* .header-logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+} */
+
+/* 1. Header Branding Container (Holds the Logo and Text) */
+.header-branding {
+  display: flex;
+  align-items: center; /* Vertically center the placeholder and text */
+  /* Setting a min-width helps maintain spacing */
+  min-width: 280px; 
+}
+
+/* 2. Logo Placeholder (The 'A' in the box) */
+.logo-placeholder {
+  font-size: 2.2em; /* Make the 'A' appropriately large */
+  font-weight: 900;
+  color: var(--color-background-dark); /* Dark text color */
+  background-color: var(--color-secondary); /* Neon Pink background */
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 15px; /* 💥 GAP between box and text 💥 */
+  box-shadow: 0 0 12px var(--color-secondary); /* Stronger glow for logo */
+}
+
+/* 3. Text Container (Holds Name and Tagline) */
+.header-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.logo-name {
+  font-size: 1.5em; /* Slightly smaller to fit better with the placeholder */
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+
+.logo-tagline {
+  font-size: 0.7em; /* Small font size */
+  color: var(--color-primary); 
+  margin-top: 2px; /* 💥 GAP between name and tagline 💥 */
+}
+
+/* Desktop Navigation */
+.header-nav {
+  display: flex;
+  gap: 30px;
+}
+
+.header-nav a {
+  text-decoration: none;
+  color: var(--color-text-light);
+  font-weight: 500;
+  transition: color 0.3s, text-shadow 0.3s;
+  padding: 5px 0;
+}
+
+.header-nav a:hover {
+  color: var(--color-accent-glow); /* Neon Yellow on hover */
+  text-shadow: 0 0 5px var(--color-accent-glow);
+}
+
+/* Mobile Hamburger Button (Hidden on Desktop) */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+  font-size: 1.5em;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 4px;
+  z-index: 20; /* Ensure it's above the menu */
+}
+
+/* --- Main Content Styles (Minimal changes for color) --- */
+.page-body {
+  padding: 40px 20px;
+  text-align: center;
+  overflow-y: auto;
+}
+
+.page-body h2 {
+  color: var(--color-primary);
+}
+
+/* --- Main Content (Page Body) Styling --- */
+
+.page-body {
+  padding: 40px 20px;
+  text-align: center;
+  overflow-y: auto;
+  background-color: #1a0030; /* Slightly lighter inner background for contrast */
+}
+
+/* --- 1. Hero Section Styling (The Banner) --- */
+.hero-section {
+  padding: 60px 20px;
+  margin-bottom: 40px;
+  border: 3px solid var(--color-secondary); /* Neon Pink Border */
+  box-shadow: 0 0 25px rgba(255, 51, 204, 0.5); /* Strong Pink Glow */
+  background: linear-gradient(135deg, var(--color-background-dark) 0%, #3e005f 100%);
+}
+
+.hero-title {
+  font-size: 2.5em;
+  color: var(--color-accent-glow); /* Neon Yellow */
+  text-shadow: 0 0 10px rgba(224, 247, 64, 0.6);
+  margin-bottom: 15px;
+}
+
+.hero-subtitle {
+  font-size: 1.1em;
+  color: var(--color-text-light);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* --- 2. Product Showcase & Card Styling --- */
+
+.showcase-heading {
+  color: var(--color-primary); /* Violet */
+  font-size: 2em;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+/* --- Product Showcase & Card Styling (Restored Large Layout) --- */
+
+.showcase-heading {
+  color: var(--color-primary);
+  font-size: 2em;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.product-card {
+  /* Restore large card styling */
+  display: flex;
+  flex-direction: row; 
+  justify-content: center;
+  align-items: stretch; /* 💥 CRITICAL CHANGE: Stretches all flex items (image and details) to the same height 💥 */
+  max-width: 950px; 
+  min-height: 450px;
+  margin: 0 auto;
+  background-color: var(--color-background-dark);
+  border: 1px solid var(--color-primary);
+  box-shadow: 0 0 20px rgba(161, 64, 247, 0.3);
+  padding: 30px;
+  text-align: left;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.product-image-container {
+  /* 💥 NEW: Occupy a fixed width and use a square ratio 💥 */
+  position: relative;
+  flex: 0 0 450px; /* Give it a slightly larger fixed width to fill the height */
+  margin-right: 40px;
+
+  /* 💥 ASPECT RATIO HACK: Forces the height to match the width (creating a square) 💥 */
+  /* Note: We remove the old height: 100% since we want a fixed square size */
+  height: 0; 
+  padding-top: 450px; /* Makes the height equal to the flex-basis (450px) */
+
+  /* Set the background for the "extra areas" (the dark grey/black border) */
+  background-color: #0d0016; /* Darker than background-dark */
+  border: 5px solid var(--color-primary); /* Frame the square container */
+}
+
+.product-image {
+  /* 💥 NEW: Fit the image inside the square container 💥 */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  /* CRITICAL: Fits the whole image inside the box without cropping, 
+     using the container's background color (#0d0016) for padding. */
+  object-fit: contain; 
+
+  display: block;
+  border: none; /* Border is now on the container, not the image */
+}
+
+/* --- NEW: Navigation Zones (The Clickable Sides) --- */
+
+
+.nav-zone:hover {
+    /* Slight color change on the zone that is directly hovered */
+    background-color: rgba(161, 64, 247, 0.1); 
+}
+
+/* --- Product Details (Text side) --- */
+.product-details {
+  flex: 1;
+  padding-top: 10px;
+  /* 💥 NEW: Use column Flexbox for vertical layout 💥 */
+  display: flex;
+  flex-direction: column;
+
+  /* 💥 This pushes the descriptive content up and reserves space for the button 💥 */
+  justify-content: space-between; 
+
+  /* We can simplify the padding, as Flexbox is managing the space */
+  padding-bottom: 0; 
+  position: relative; 
+}
+
+/* --- CTA Button Styling (Book Now) - NEW LOOK --- */
+.cta-button {
+  background-color: #4a40f7;
+  color: var(--color-text-light);
+  border: none;
+
+  /* 💥 REMOVE Absolute Positioning! Flexbox will manage position. 💥 */
+  position: relative; /* Change from 'absolute' to 'relative' */
+  /* Remove bottom/left/right properties */
+  margin-top: auto; /* 💥 CRITICAL CHANGE: Pushes the button to the bottom of the Flex container 💥 */
+
+  /* Appearance */
+  padding: 12px 30px;
+  font-size: 1.1em;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 8px;
+  box-shadow: 0 0 15px rgba(74, 64, 247, 0.8);
+  transition: background-color 0.3s, box-shadow 0.3s;
+
+  /* Ensure it spans the full width of the details pane */
+  width: calc(100% - 20px); 
+  margin: 10px auto 0 auto;
+}
+
+.cta-button:hover {
+  background-color: #6a60ff;
+  box-shadow: 0 0 20px rgba(74, 64, 247, 1);
+}
+
+.product-name {
+  color: var(--color-secondary);
+  font-size: 2em;
+  margin-bottom: 15px;
+}
+
+/* ... (The rest of the CSS for .product-description, .product-specs, and .cta-button remain the same) ... */
+
+/* --- Mobile Responsiveness for Product Card (Adjusted) --- */
+@media (max-width: 768px) {
+
+    .product-card {
+    padding: 20px 10px; /* Adjust padding for mobile view */
+  }
+
+  /* Reposition the arrows to stay within the viewport on mobile */
+  .nav-arrow-button {
+      top: 40%;
+      width: 45px;
+      height: 45px;
+      font-size: 1.8em;
+      /* 💥 Ensure they are semi-transparent and overlap the card 💥 */
+      background-color: rgba(18, 0, 33, 0.8);
+  }
+
+    /* Position arrows completely inside the card boundaries on mobile */
+  .nav-left {
+      left: 5px; /* Fixed distance from the left edge of the screen/card */
+      transform: translateY(-50%); /* Only vertical centering needed */
+  }
+
+  .nav-right {
+      right: 5px; /* Fixed distance from the right edge of the screen/card */
+      transform: translateY(-50%); /* Only vertical centering needed */
+  }
+
+  .product-card {
+    flex-direction: column; /* Stack image and text vertically on mobile */
+    text-align: center;
+  }
+
+  .product-image-container {
+    flex: auto;
+    margin-right: 0;
+    margin-bottom: 20px;
+    /* Redefine size for mobile: smaller, but still square */
+    width: 100%; 
+    height: 0;
+    padding-top: 100%; /* Ensure it takes 100% of the screen width, making it a square */
+
+    /* Reset positioning for mobile to top */
+    position: relative;
+  }
+
+  .nav-zone {
+    opacity: 0.5;
+    background-color: rgba(18, 0, 33, 0.5); 
+  }
+
+  .product-specs {
+      border-left: none;
+      padding-left: 0;
+      margin-bottom: 25px;
+      text-align: center;
+  }
+}
+
+/* --- NEW: Container to wrap Card and Arrows --- */
+.product-card-container {
+  /* Use relative position for absolute arrow placement on mobile */
+  position: relative; 
+  /* Center the card within the showcase section */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 950px; /* Match the card max-width */
+  margin: 0 auto;
+}
+
+/* --- Arrow Button Styling (Desktop/Default) --- */
+.nav-arrow-button {
+  /* Base Style for Arrows (Updated for transparency and shape) */
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+
+  /* 💥 NEW STYLE: Semi-transparent purple/indigo background 💥 */
+  background-color: rgba(18, 0, 33, 0.5); /* Use background-dark with transparency */
+
+  color: var(--color-secondary); /* Neon Pink for the arrow character */
+  border: 1px solid var(--color-primary); /* Thinner violet border */
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-size: 2.2em; /* Slightly larger V/caret */
+  font-weight: 700;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.nav-arrow-button:hover {
+  background-color: rgba(161, 64, 247, 0.9); /* Opaque purple on hover */
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 0 15px var(--color-secondary);
+}
+
+/* Position the arrows JUST outside the card on desktop */
+.nav-left {
+  left: -25px; /* Pull button's center point just past the card's edge */
+}
+
+.nav-right {
+  right: -25px; /* Pull button's center point just past the card's edge */
+}
+
+/* Hide the arrows on very large screens if they float too far */
+/* You may adjust this media query as needed for your target size */
+@media (min-width: 1100px) {
+    .product-card-container {
+        max-width: 1000px;
+    }
+    .nav-left { left: calc(50% - 500px - 60px); }
+    .nav-right { right: calc(50% - 500px - 60px); }
+}
+
+
+/* --- Footer Styles --- */
+
+/* Marquee Banner Section */
+.footer-announcement {
+  background-color: var(--color-footer-marquee);
+  color: var(--color-accent-glow); /* Bright scrolling text */
+  font-size: 0.9em;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--color-primary);
+  white-space: nowrap; /* Ensures marquee content stays on one line */
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(161, 64, 247, 0.4); /* Glow effect */
+}
+
+/* Main Footer Bar */
+.page-footer-container {
+  width: 100%;
+  background-color: var(--color-background-dark);
+  border-top: 1px solid #333;
+}
+
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.footer-left p {
+  margin: 0;
+  font-size: 0.8em;
+  color: var(--color-text-light);
+}
+
+.footer-credits {
+  display: flex;
+  align-items: center;
+  font-size: 0.8em;
+  color: var(--color-text-light);
+}
+
+/* --- NEW: Tech Logo Image Styling --- */
+.tech-logo-image {
+  /* 💥 Sizing the logos small 💥 */
+  height: 20px; 
+  width: auto; 
+  margin: 0 5px; /* Spacing between logos */
+  padding: 2px;
+
+  /* Optional: Add a subtle border/glow to fit the cyberpunk theme */
+  border: 1px solid var(--color-primary);
+  border-radius: 4px;
+  transition: transform 0.2s;
+}
+
+.tech-logo-image:hover {
+    transform: scale(1.1); /* Slight hover effect */
+}
+
+/* ------------------------------------------------------------------ */
+/* --- MEDIA QUERIES FOR RESPONSIVENESS --- */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 768px) {
+  /* Mobile/Tablet Styles */
+
+   /* Force Header to center the logo */
+  .page-header {
+    justify-content: space-between; /* Keep space between logo and button */
+  }
+
+  /* Center the logo on the mobile screen */
+  .header-branding {
+    /* This centers the branding container by calculating how far 
+      it needs to be pushed right from the center of the viewport,
+      minus half its own width. 
+    */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 0; /* Reset width constraint on mobile */
+  }
+
+  /* Ensures the menu toggle button is on the far right */
+  .menu-toggle {
+    display: block;
+    margin-left: auto; /* Push button to the right */
+  }
+
+  /* Display the hamburger button and hide the navigation menu by default */
+  .menu-toggle {
+    display: block;
+  }
+
+  .header-nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%; /* Position below the header bar */
+    left: 0;
+    width: 100%;
+    background-color: rgba(18, 0, 33, 0.95); /* Semi-transparent dark background */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    padding: 10px 0;
+  }
+
+  /* When the menu is open, make it visible */
+  .header-nav.open {
+    display: flex;
+  }
+
+  .header-nav a {
+    padding: 10px 20px;
+    border-bottom: 1px solid #2e0050;
+  }
+
+  .header-nav a:last-child {
+    border-bottom: none;
+  }
+
+  /* Stack footer elements on mobile */
+  .page-footer {
+    flex-direction: column;
+    text-align: center;
+    padding: 10px 20px;
+  }
+  .footer-credits {
+    margin-top: 10px;
+  }
+}
+
+/* --- Phase 5: Booking Form Layout --- */
+
+.booking-page-layout {
+  display: flex;
+  flex-direction: row;
+  min-height: 80vh;
+  padding: 40px 20px;
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Left Column: Product Details (Smaller size) */
+.booking-details-column {
+  flex: 0 0 350px; /* Fixed width for the details column */
+  padding: 20px;
+  background-color: #1a0030;
+  border: 1px solid var(--color-primary);
+  box-shadow: 0 0 10px rgba(161, 64, 247, 0.4);
+  text-align: center;
+}
+
+.detail-header {
+  color: var(--color-accent-glow);
+  font-size: 1.5em;
+  margin-bottom: 20px;
+}
+
+.detail-image-container {
+  position: relative;
+  /* Square Aspect Ratio Hack */
+  height: 0; 
+  padding-top: 100%; /* Makes height equal to the width */
+  margin-bottom: 20px;
+
+  background-color: #0d0016;
+  border: 3px solid var(--color-secondary);
+}
+
+.detail-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.detail-name {
+    color: var(--color-secondary);
+    font-size: 1.4em;
+}
+
+.detail-description, .detail-specs {
+    margin-top: 10px;
+    font-size: 0.9em;
+    color: var(--color-text-light);
+}
+
+/* Right Column: The Form (Takes up remaining space) */
+.booking-form-column {
+  flex: 1;
+  padding: 20px;
+}
+
+.form-header {
+    color: var(--color-secondary);
+    font-size: 2em;
+    margin-bottom: 30px;
+}
+
+/* Form Styling */
+.booking-form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+/* After: Standardize the input element itself (making it borderless/transparent) */
+.booking-form input[type="text"],
+.phone-input-group input[type="tel"] {
+    /* This applies to the Name input, and the internal Phone input */
+    flex-grow: 1; /* For the phone input inside the flex container */
+    padding: 10px;
+    background-color: transparent; /* Use transparent background */
+    border: none; /* Remove border */
+    box-shadow: none; /* Remove shadow */
+    color: var(--color-text-light);
+    font-size: 1em;
+    /* Use box-sizing for consistent padding/height calculation */
+    box-sizing: border-box; 
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-top: 25px;
+}
+
+.checkbox-group input {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+
+.checkbox-group label {
+    margin: 0;
+}
+
+.form-error {
+    color: var(--color-secondary);
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Submit Button */
+.form-submit-button {
+  background-color: var(--color-secondary);
+  color: var(--color-background-dark);
+  border: none;
+  padding: 12px 30px;
+  font-size: 1.1em;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 8px;
+  box-shadow: 0 0 15px var(--color-secondary);
+  transition: background-color 0.3s, box-shadow 0.3s;
+  margin-top: 30px;
+  width: 100%;
+}
+
+.form-submit-button:hover {
+    background-color: #ff66e0;
+    box-shadow: 0 0 20px var(--color-secondary);
+}
+
+/* Trust Message */
+.trust-message {
+    font-size: 0.85em;
+    color: #aaa;
+    margin-top: 40px;
+    padding: 15px;
+    border: 1px dashed var(--color-primary);
+}
+
+/* Success Message */
+.success-message {
+    text-align: center;
+    padding: 100px 20px;
+    border: 3px solid var(--color-accent-glow);
+    box-shadow: 0 0 20px var(--color-accent-glow);
+    color: var(--color-accent-glow);
+}
+
+/* Mobile Layout for Booking Form */
+@media (max-width: 768px) {
+    .booking-page-layout {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .booking-details-column {
+        flex: auto;
+        max-width: 100%;
+        margin-bottom: 20px;
+    }
+}
+
+/* --- NEW: Phone Input Group Styling --- */
+
+/* --- NEW: Standard Wrapper for ALL Text-style Inputs (for alignment) --- */
+.form-input-wrapper {
+    display: flex; /* Essential for phone group */
+    align-items: center;
+    width: 100%;
+
+    /* Unified Visual Styling */
+    background-color: #1a0030;
+    border: 1px solid var(--color-primary); 
+    box-shadow: 0 0 5px rgba(161, 64, 247, 0.5);
+    /* Ensure consistent height even if content is minimal */
+    min-height: 40px; 
+    box-sizing: border-box;
+    margin-bottom: 5px; /* Add slight space below the wrapper */
+}
+
+/* --- Existing Phone Input Group Styling - Replaced by .form-input-wrapper --- */
+
+/* Keep the phone-prefix as it is only for the phone field */
+.phone-prefix {
+    padding: 10px; 
+    background-color: #3e005f;
+    color: var(--color-text-light);
+    font-size: 1em;
+    border-right: 1px solid var(--color-primary);
+    white-space: nowrap;
+    /* Ensure prefix is centered vertically */
+    align-self: stretch; 
+    display: flex;
+    align-items: center;
+}
+
+.phone-prefix {
+    /* Static prefix styling */
+    padding: 10px;
+    background-color: #3e005f; /* Darker purple for the static part */
+    color: var(--color-text-light);
+    font-size: 1em;
+    /* Use a slight vertical border to separate prefix from input */
+    border-right: 1px solid var(--color-primary); 
+    white-space: nowrap; /* Prevent prefix from wrapping */
+}
+
+.phone-input-group input[type="tel"] {
+    /* Input within the group */
+    flex-grow: 1;
+    border: none; /* Remove border from input field since it's on the group */
+    background-color: transparent; /* Match group background */
+    box-shadow: none; /* Remove shadow from input field */
+    padding-left: 10px;
+}

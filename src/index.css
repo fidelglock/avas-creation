@@ -1,0 +1,31 @@
+:root {
+  /* Define our cyberpunk color palette */
+  --color-background-dark: #120021; /* Very dark indigo/black */
+  --color-primary: #a140f7;         /* Bright Violet/Purple */
+  --color-secondary: #ff33cc;       /* Neon Pink/Magenta */
+  --color-text-light: #f0f0ff;      /* Off-White text */
+  --color-accent-glow: #e0f740;     /* Neon Yellow/Green for subtle highlights */
+  --color-footer-marquee: #250042;  /* Slightly lighter dark background for the marquee */
+}
+
+/* Apply base styles to the entire page */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-background-dark);
+  color: var(--color-text-light);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Target the root div where React mounts */
+#root {
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* Header (auto), Body (1fr), Footer (auto) */
+  min-height: 100vh; /* Ensure full viewport height */
+  width: 100vw;
+}
+
+/* Reset default header tags */
+h1, h2, h3, p {
+  margin: 0;
+}
