@@ -5,6 +5,7 @@ import '../App.css';
 import viteLogo from '../assets/logos/vite.png'; 
 import reactLogo from '../assets/logos/react.svg';
 import gemLogo from '../assets/logos/gemini.png';
+import supaLogo from '../assets/logos/supabase.png';
 
 // Logo Placeholder component is no longer needed, but we'll leave 
 // the structure for future additions (like a PostgreSQL logo).
@@ -35,6 +36,7 @@ export default function Footer() {
           <TechLogo src={viteLogo} alt="Vite" />
           <TechLogo src={reactLogo} alt="React" />
           <TechLogo src={gemLogo} alt="Gemini" />
+          <TechLogo src={supaLogo} alt="Supabase" />
           {/* Future Logos like 'Postgres', 'AWS' will be added here */}
         </div>
       </div>
