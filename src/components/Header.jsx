@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import '../App.css';
 
 export default function Header() {
@@ -25,9 +26,20 @@ export default function Header() {
 
       {/* Navigation Links (No change) */}
       <nav className={`header-nav ${isOpen ? 'open' : ''}`}>
-        <a href="#home">Home</a>
-        <a href="#about">About Us</a>
-        <a href="#find">Find Us</a>
+        {/* Home Page Link */}
+        <Link to="/" onClick={toggleMenu}>Home</Link>
+
+        {/* Products Page Link */}
+        <Link to="/products" onClick={toggleMenu}>Products</Link>
+
+        {/* Placeholder links that still use the old hash system for now */}
+        <a href="#about" onClick={toggleMenu}>About Us</a>
+        <a href="#find" onClick={toggleMenu}>Find Us</a>
+
+        {/* 💥 NEW: Admin Login Link 💥 */}
+        <Link to="/admin/login" className="admin-nav-link" onClick={toggleMenu}>
+        Admin
+        </Link>
       </nav>
 
       {/* Mobile Menu Button (No change) */}

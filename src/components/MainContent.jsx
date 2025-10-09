@@ -1,5 +1,7 @@
 import React, { useState } from 'react'; // 💥 Import useState 💥
 import { useNavigate } from 'react-router-dom';
+import { artifactsData } from '../data/artifacts'; // 💥 NEW: Import data 💥
+
 import '../App.css';
 
 // 💥 NEW: Dynamically import all 6 images 💥
@@ -22,16 +24,6 @@ const BASE_DETAILS = {
   availability: "Contact for Availability (Hand-Crafted)",
   cta: "Book Now"
 };
-
-// Generate dummy data for 6 artifacts
-const artifactsData = [
-  { id: 0, name: "Artifact 1: Tribal Face Mask", description: "A beautifully hand-carved piece representing ancient tribal motifs of the Deccan plateau.", theme: "Traditional Indian Heritage", ...BASE_DETAILS },
-  { id: 1, name: "Artifact 2: Egyptian Princess", description: "Intricate depiction of ancient Egyptian era artifacts, symbolizing immortality and beauty.", theme: "Fusion Global Art", ...BASE_DETAILS },
-  { id: 2, name: "Artifact 3: Ancient Tribal Chief", description: "Inspired by the ancient African tribal culture, a wooden carving of the face of elder tribals.", theme: "Fusion Global Art", ...BASE_DETAILS },
-  { id: 3, name: "Artifact 4: Ganesha Relief", description: "The Remover of Obstacles, carved in low relief, perfect for an entryway.", theme: "Traditional Indian Heritage", ...BASE_DETAILS },
-  { id: 4, name: "Artifact 5: Godess Mother", description: "The wish-fulfilling divine mother, a symbol of abundance and prosperity.", theme: "Traditional Indian Heritage", ...BASE_DETAILS },
-  { id: 5, name: "Artifact 6: Mayan Tribal Chief", description: "A fluidic carving of a Tribal chieftain lord, inspired by ancient Mayan civilization sculptures.", theme: "Fusion Global Art", ...BASE_DETAILS },
-];
 
 
 export default function MainContent() {
@@ -109,6 +101,11 @@ const ProductCard = () => (
 
 // --- End Product Card Component ---
   
+  // 💥 NEW: Navigation handler for "View All Products" 💥
+  const handleViewAll = () => {
+      navigate('/products');
+  };
+
   return (
     <main className="page-body">
 
@@ -123,7 +120,15 @@ const ProductCard = () => (
         <h2 className="showcase-heading">Featured Items ({currentIndex + 1} / {totalArtifacts})</h2>
         <ProductCard />
       </section>
-
+          {/* 💥 NEW: View All Products Button Section 💥 */}
+      <div className="view-all-container">
+        <button 
+          className="view-all-button" 
+          onClick={handleViewAll}
+        >
+          View All Products
+        </button>
+      </div>
     </main>
   );
 }
