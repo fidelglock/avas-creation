@@ -38,7 +38,7 @@ export default function AdminDashboard() {
   const handleLogout = async () => {
     const { error } = await supabase.auth.signOut();
     if (!error) {
-      navigate('/admin/login');
+      navigate('/');
     } else {
       console.error("Logout Error:", error.message);
       alert('Logout failed. Please try again.');

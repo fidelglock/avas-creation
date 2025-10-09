@@ -3,9 +3,9 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
 import '../App.css';
 
-const SERVICE_ID = 'service_avascr733129'; 
-const TEMPLATE_ID = 'template_avascr733129'; 
-const PUBLIC_KEY = 'zwS1y1AeLAZtP3Kqb'; 
+const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY; 
 
 export default function BookingForm() {
   const location = useLocation();
@@ -77,7 +77,12 @@ export default function BookingForm() {
     }
 
     // 💥 ACTUAL EMAIL SENDING LOGIC 💥
-    const RECIPIENT_EMAIL = 'afgh18.public@gmail.com';
+    const RECIPIENT_EMAIL = import.meta.env.VITE_RECIPIENT_EMAIL;
+    if (!RECIPIENT_EMAIL) {
+            setError('System configuration error: Recipient email is missing.');
+            console.error("VITE_RECIPIENT_EMAIL is not set.");
+            return;
+        }
     const templateParams = {
         to_email: RECIPIENT_EMAIL,
         user_name: name,
